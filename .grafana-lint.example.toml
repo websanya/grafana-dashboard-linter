@@ -1,0 +1,20 @@
+# Example configuration for grafana-dashboard-linter
+# Pass via --config .grafana-lint.toml
+
+enable_groups = ["core", "theme", "mobile"]
+fail_on = "error"
+
+# Optional rule filtering
+# select = ["GDL001", "GDL002", "GDL004", "GDL008"]
+ignore = []
+
+# External dashboard UIDs that are valid targets for /d/<uid> links
+known_uids = [
+  "fleet-overview",
+]
+
+# Reject dashboards carrying deprecated tags
+forbidden_tags = [
+  "old_design",
+  "draft",
+]

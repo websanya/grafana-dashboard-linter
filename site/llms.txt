@@ -1,0 +1,24 @@
+# grafana-dashboard-linter
+
+> Zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook for Grafana dashboard JSON files.
+
+## Canonical pages
+
+- English overview: https://websanya.github.io/grafana-dashboard-linter/
+- Russian overview: https://websanya.github.io/grafana-dashboard-linter/ru/
+- Markdown (EN): https://websanya.github.io/grafana-dashboard-linter/index.md
+- Markdown (RU): https://websanya.github.io/grafana-dashboard-linter/ru/index.md
+- Source repository: https://github.com/websanya/grafana-dashboard-linter
+- Project hub: https://websanya.github.io/
+
+## Rule groups
+
+- `core` (`GDL001`–`GDL008`): JSON validity, unique UIDs and panel IDs, broken `/d/<uid>` links, legacy/missing datasources, empty targets, tags, 24-column `gridPos` overlaps.
+- `theme` (`GDL010`–`GDL011`): Light/Dark contrast hex checks and unsafe `<script>` / `on*=` handlers in `text` panels.
+- `mobile` (`GDL020`–`GDL023`, opt-in): 390px mobile layout checks for narrow panels, tables, ungrouped dashboards, and right-side legends.
+
+## Integrations
+
+- CLI (`--format text|json|sarif`)
+- GitHub Action (`uses: websanya/grafana-dashboard-linter@v0.1.0`)
+- pre-commit hook (`.pre-commit-hooks.yaml`)

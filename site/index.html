@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta id="meta-theme-color" name="theme-color" content="#f4ede0">
+  <title>grafana-dashboard-linter · Static linter for Grafana dashboard JSON (CLI, Action, SARIF)</title>
+  <meta name="description" content="Zero-dependency Python 3.12+ linter for Grafana dashboard JSON files: checks broken /d/&lt;uid&gt; links, 24-column gridPos overlaps, datasources, Light/Dark contrast, and opt-in 390px mobile rules with text, JSON, and SARIF 2.1.0 output.">
+  <link rel="canonical" href="https://websanya.github.io/grafana-dashboard-linter/">
+  <link rel="alternate" hreflang="en" href="https://websanya.github.io/grafana-dashboard-linter/">
+  <link rel="alternate" hreflang="ru" href="https://websanya.github.io/grafana-dashboard-linter/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://websanya.github.io/grafana-dashboard-linter/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-48x48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="grafana-dashboard-linter">
+  <meta property="og:title" content="grafana-dashboard-linter · Static linter for Grafana dashboard JSON (CLI, Action, SARIF)">
+  <meta property="og:description" content="Zero-dependency Python 3.12+ linter for Grafana dashboard JSON files: checks broken /d/&lt;uid&gt; links, 24-column gridPos overlaps, datasources, Light/Dark contrast, and opt-in 390px mobile rules with text, JSON, and SARIF 2.1.0 output.">
+  <meta property="og:url" content="https://websanya.github.io/grafana-dashboard-linter/">
+  <meta property="og:image" content="https://websanya.github.io/grafana-dashboard-linter/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="grafana-dashboard-linter · Static linter for Grafana dashboard JSON (CLI, Action, SARIF)">
+  <meta name="twitter:description" content="Zero-dependency Python 3.12+ linter for Grafana dashboard JSON files: checks broken /d/&lt;uid&gt; links, 24-column gridPos overlaps, datasources, Light/Dark contrast, and opt-in 390px mobile rules with text, JSON, and SARIF 2.1.0 output.">
+  <meta name="twitter:image" content="https://websanya.github.io/grafana-dashboard-linter/og-image.png">
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "grafana-dashboard-linter",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://websanya.github.io/grafana-dashboard-linter/",
+      "codeRepository": "https://github.com/websanya/grafana-dashboard-linter",
+      "description": "Zero-dependency Python 3.12+ linter for Grafana dashboard JSON files: checks broken /d/<uid> links, 24-column gridPos overlaps, datasources, Light/Dark contrast, and opt-in 390px mobile rules with text, JSON, and SARIF 2.1.0 output.",
+      "author": {
+        "@id": "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117",
+      "name": "Alexander Goncharov",
+      "alternateName": "websanya",
+      "url": "https://websanya.ru",
+      "sameAs": [
+        "https://github.com/websanya",
+        "https://websanya.github.io/",
+        "https://t.me/websanya_echo"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "websanya OSS",
+          "item": "https://websanya.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "grafana-dashboard-linter",
+          "item": "https://websanya.github.io/grafana-dashboard-linter/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does it require network access to a live Grafana instance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The linter runs completely offline against provisioned JSON files in your repo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I avoid false GDL004 link errors for external dashboards?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add external dashboard UIDs to known_uids in .grafana-lint.toml or pass --known-uid. When linting a single standalone file, pass --no-check-links."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I enable only a subset of rules?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Combine --enable-group, --select, and --ignore (or their TOML config equivalents) to match your team's dashboard standard."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://websanya.github.io/grafana-dashboard-linter/">
+        <img class="brand-mark" src="favicon.svg" alt="" width="28" height="28">
+        <span>grafana-dashboard-linter</span>
+      </a>
+      <nav class="nav-controls" aria-label="Site navigation">
+        <a class="pill-link" href="https://websanya.github.io/">All projects</a>
+        <a class="pill-link" href="https://github.com/websanya/grafana-dashboard-linter">GitHub</a>
+        <a class="pill-link" href="ru/" hreflang="ru">RU</a>
+        <button
+          id="theme-toggle"
+          class="theme-btn"
+          type="button"
+          data-label-system="Theme: auto"
+          data-label-light="Theme: light"
+          data-label-dark="Theme: dark"
+        >Theme: auto</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Python 3.12+ · GitHub Action · pre-commit · v0.1.0</p>
+      <h1>Static linting for Grafana dashboards before merge</h1>
+      <p class="lead">Catches broken /d/&lt;uid&gt; links, duplicate UIDs and panel IDs, 24-column grid overlaps, legacy string datasources, hardcoded hex colors that break Light theme, and cramped 390px mobile panels. Runs offline and outputs text, JSON, or SARIF 2.1.0.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/websanya/grafana-dashboard-linter">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/websanya/grafana-dashboard-linter/releases">Releases &amp; SHA256</a>
+      </div>
+      <div class="meta-strip">
+        <span>14 rules in 3 groups</span>
+        <span>CLI + GitHub Action + pre-commit</span>
+        <span>SARIF 2.1.0 for Code Scanning</span>
+        <span>MIT License</span>
+      </div>
+    </div>
+
+    <section aria-labelledby="sec-groups">
+      <h2 id="sec-groups">Three rule groups</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="status-tag">core (GDL001–GDL008)</span>
+          <h3>Structure, links, and grid</h3>
+          <p>Validates JSON, unique dashboard UIDs and panel IDs (including collapsed rows), broken /d/&lt;uid&gt; links, legacy/missing datasources, empty targets, and gridPos overlaps.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag">theme (GDL010–GDL011)</span>
+          <h3>Light/Dark contrast and HTML safety</h3>
+          <p>Flags hardcoded hex colors inside text panel HTML/CSS without var(--...) tokens and rejects unsafe &lt;script&gt; tags or inline on*= event handlers.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag">mobile (GDL020–GDL023)</span>
+          <h3>390px mobile layout (opt-in)</h3>
+          <p>Enabled with --enable-group mobile: catches narrow plots (w &lt; 6), cramped tables (w &lt; 12 or h &lt; 6), ungrouped dense dashboards, and right legends on narrow panels.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-quick">
+      <h2 id="sec-quick">Quick start</h2>
+      <div class="code-card">
+        <div class="code-head">
+          <span>CLI and SARIF 2.1.0 export</span>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target="code-cli"
+            data-copy-label="Copy"
+            data-copied-label="Copied"
+          >Copy</button>
+        </div>
+        <pre><code id="code-cli">grafana-dashboard-linter --enable-group mobile dashboards/
+
+grafana-dashboard-linter \
+  --format sarif \
+  --output grafana-lint.sarif \
+  dashboards/</code></pre>
+      </div>
+      <div class="code-card">
+        <div class="code-head">
+          <span>GitHub Action (.github/workflows/dashboards.yml)</span>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target="code-act"
+            data-copy-label="Copy"
+            data-copied-label="Copied"
+          >Copy</button>
+        </div>
+        <pre><code id="code-act">- name: Lint Grafana dashboards
+  uses: websanya/grafana-dashboard-linter@v0.1.0
+  with:
+    paths: dashboards
+    enable-mobile: &quot;true&quot;
+    format: sarif
+    output: grafana-lint.sarif</code></pre>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-faq">
+      <h2 id="sec-faq">FAQ</h2>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Does it require network access to a live Grafana instance?</summary>
+          <p>No. The linter runs completely offline against provisioned JSON files in your repo.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I avoid false GDL004 link errors for external dashboards?</summary>
+          <p>Add external dashboard UIDs to known_uids in .grafana-lint.toml or pass --known-uid. When linting a single standalone file, pass --no-check-links.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I enable only a subset of rules?</summary>
+          <p>Yes. Combine --enable-group, --select, and --ignore (or their TOML config equivalents) to match your team&#x27;s dashboard standard.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Built by Alexander Goncharov (websanya). MIT License.</span>
+      <div class="footer-links">
+          <a href="https://websanya.github.io/">Project hub</a>
+          <a href="https://github.com/websanya/grafana-dashboard-linter">GitHub</a>
+          <a href="https://websanya.github.io/grafana-dashboard-linter/index.md">Markdown</a>
+          <a href="https://websanya.github.io/grafana-dashboard-linter/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

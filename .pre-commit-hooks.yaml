@@ -1,0 +1,9 @@
+- id: grafana-dashboard-linter
+  name: Lint Grafana dashboards
+  description: Validate Grafana JSON dashboards for broken links, grid overlaps, datasources, and Light/Dark contrast
+  entry: grafana-dashboard-linter
+  args: ["--no-check-links"]
+  language: python
+  files: ^dashboards/.*\.json$
+  types: [json]
+  pass_filenames: true

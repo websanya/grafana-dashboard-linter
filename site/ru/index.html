@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta id="meta-theme-color" name="theme-color" content="#f4ede0">
+  <title>grafana-dashboard-linter · Линтер JSON-дашбордов Grafana (CLI, GitHub Action, SARIF)</title>
+  <meta name="description" content="Статический линтер Grafana JSON на Python 3.12+ без зависимостей: проверка битых ссылок /d/&lt;uid&gt;, пересечений сетки gridPos, датасорсов, контраста Light/Dark и мобильного макета 390px с выводом в text, JSON и SARIF 2.1.0.">
+  <link rel="canonical" href="https://websanya.github.io/grafana-dashboard-linter/ru/">
+  <link rel="alternate" hreflang="en" href="https://websanya.github.io/grafana-dashboard-linter/">
+  <link rel="alternate" hreflang="ru" href="https://websanya.github.io/grafana-dashboard-linter/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://websanya.github.io/grafana-dashboard-linter/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-48x48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="grafana-dashboard-linter">
+  <meta property="og:title" content="grafana-dashboard-linter · Линтер JSON-дашбордов Grafana (CLI, GitHub Action, SARIF)">
+  <meta property="og:description" content="Статический линтер Grafana JSON на Python 3.12+ без зависимостей: проверка битых ссылок /d/&lt;uid&gt;, пересечений сетки gridPos, датасорсов, контраста Light/Dark и мобильного макета 390px с выводом в text, JSON и SARIF 2.1.0.">
+  <meta property="og:url" content="https://websanya.github.io/grafana-dashboard-linter/ru/">
+  <meta property="og:image" content="https://websanya.github.io/grafana-dashboard-linter/og-image-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="grafana-dashboard-linter · Линтер JSON-дашбордов Grafana (CLI, GitHub Action, SARIF)">
+  <meta name="twitter:description" content="Статический линтер Grafana JSON на Python 3.12+ без зависимостей: проверка битых ссылок /d/&lt;uid&gt;, пересечений сетки gridPos, датасорсов, контраста Light/Dark и мобильного макета 390px с выводом в text, JSON и SARIF 2.1.0.">
+  <meta name="twitter:image" content="https://websanya.github.io/grafana-dashboard-linter/og-image-ru.png">
+  <script src="../theme-init.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "grafana-dashboard-linter",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://websanya.github.io/grafana-dashboard-linter/ru/",
+      "codeRepository": "https://github.com/websanya/grafana-dashboard-linter",
+      "description": "Статический линтер Grafana JSON на Python 3.12+ без зависимостей: проверка битых ссылок /d/<uid>, пересечений сетки gridPos, датасорсов, контраста Light/Dark и мобильного макета 390px с выводом в text, JSON и SARIF 2.1.0.",
+      "author": {
+        "@id": "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117"
+      },
+      "inLanguage": "ru"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://websanya.ru/#/schema/person/d2396e7429f1981ab0b746873ae3a117",
+      "name": "Alexander Goncharov",
+      "alternateName": "websanya",
+      "url": "https://websanya.ru",
+      "sameAs": [
+        "https://github.com/websanya",
+        "https://websanya.github.io/",
+        "https://t.me/websanya_echo"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "websanya OSS",
+          "item": "https://websanya.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "grafana-dashboard-linter",
+          "item": "https://websanya.github.io/grafana-dashboard-linter/ru/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Нужен ли доступ к живому серверу Grafana?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Линтер работает полностью офлайн по JSON-файлам в репозитории и не делает сетевых запросов."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как не получать ложные срабатывания GDL004 на внешние дашборды?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Добавьте внешние UID в known_uids в конфиге .grafana-lint.toml или передайте флаг --known-uid <uid>. Для проверки одиночного файла есть --no-check-links."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли использовать только часть правил?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Через --select / --ignore или поля select / ignore и enable_groups в TOML можно точно настроить набор правил под свой стандарт."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://websanya.github.io/grafana-dashboard-linter/ru/">
+        <img class="brand-mark" src="../favicon.svg" alt="" width="28" height="28">
+        <span>grafana-dashboard-linter</span>
+      </a>
+      <nav class="nav-controls" aria-label="Site navigation">
+        <a class="pill-link" href="https://websanya.github.io/">Все проекты</a>
+        <a class="pill-link" href="https://github.com/websanya/grafana-dashboard-linter">GitHub</a>
+        <a class="pill-link" href="../index.html" hreflang="en">EN</a>
+        <button
+          id="theme-toggle"
+          class="theme-btn"
+          type="button"
+          data-label-system="Тема: авто"
+          data-label-light="Тема: светлая"
+          data-label-dark="Тема: темная"
+        >Тема: авто</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Python 3.12+ · GitHub Action · pre-commit · v0.1.0</p>
+      <h1>Статическая проверка Grafana-дашбордов до мержа</h1>
+      <p class="lead">Ловит битые ссылки /d/&lt;uid&gt;, дубли UID и ID панелей, перекрытия 24-колоночной сетки, устаревшие строковые датасорсы, жесткие hex-цвета без токенов темы и узкие панели под мобильные экраны 390px. Работает офлайн и отдает text, JSON и SARIF 2.1.0.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/websanya/grafana-dashboard-linter">Открыть на GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/websanya/grafana-dashboard-linter/releases">Релизы и SHA256</a>
+      </div>
+      <div class="meta-strip">
+        <span>14 правил в 3 группах</span>
+        <span>CLI + GitHub Action + pre-commit</span>
+        <span>SARIF 2.1.0 для Code Scanning</span>
+        <span>Лицензия MIT</span>
+      </div>
+    </div>
+
+    <section aria-labelledby="sec-groups">
+      <h2 id="sec-groups">Три группы правил</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="status-tag">core (GDL001–GDL008)</span>
+          <h3>Структура, ссылки и сетка</h3>
+          <p>Валидация JSON, уникальность UID дашбордов и ID панелей (включая свернутые row), битые ссылки /d/&lt;uid&gt;, строковые/пустые датасорсы, пустые targets и перекрытия gridPos.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag">theme (GDL010–GDL011)</span>
+          <h3>Светлая/темная тема и HTML</h3>
+          <p>Находит жестко зашитые hex-цвета в text-панелях без CSS-переменных var(--...) и блокирует небезопасные теги &lt;script&gt; и inline-обработчики on*=.</p>
+        </article>
+        <article class="card">
+          <span class="status-tag">mobile (GDL020–GDL023)</span>
+          <h3>Адаптивность под 390px (опционально)</h3>
+          <p>Включается флагом --enable-group mobile: ловит узкие графики (w &lt; 6), тесные таблицы (w &lt; 12 или h &lt; 6), полотна без row-секций и легенды справа на узких панелях.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-quick">
+      <h2 id="sec-quick">Быстрый старт</h2>
+      <div class="code-card">
+        <div class="code-head">
+          <span>CLI и выгрузка SARIF 2.1.0</span>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target="code-cli"
+            data-copy-label="Копировать"
+            data-copied-label="Скопировано"
+          >Копировать</button>
+        </div>
+        <pre><code id="code-cli">grafana-dashboard-linter --enable-group mobile dashboards/
+
+grafana-dashboard-linter \
+  --format sarif \
+  --output grafana-lint.sarif \
+  dashboards/</code></pre>
+      </div>
+      <div class="code-card">
+        <div class="code-head">
+          <span>GitHub Action (.github/workflows/dashboards.yml)</span>
+          <button
+            class="copy-btn"
+            type="button"
+            data-copy-target="code-act"
+            data-copy-label="Копировать"
+            data-copied-label="Скопировано"
+          >Копировать</button>
+        </div>
+        <pre><code id="code-act">- name: Lint Grafana dashboards
+  uses: websanya/grafana-dashboard-linter@v0.1.0
+  with:
+    paths: dashboards
+    enable-mobile: &quot;true&quot;
+    format: sarif
+    output: grafana-lint.sarif</code></pre>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-faq">
+      <h2 id="sec-faq">Частые вопросы</h2>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Нужен ли доступ к живому серверу Grafana?</summary>
+          <p>Нет. Линтер работает полностью офлайн по JSON-файлам в репозитории и не делает сетевых запросов.</p>
+        </details>
+        <details class="faq">
+          <summary>Как не получать ложные срабатывания GDL004 на внешние дашборды?</summary>
+          <p>Добавьте внешние UID в known_uids в конфиге .grafana-lint.toml или передайте флаг --known-uid &lt;uid&gt;. Для проверки одиночного файла есть --no-check-links.</p>
+        </details>
+        <details class="faq">
+          <summary>Можно ли использовать только часть правил?</summary>
+          <p>Да. Через --select / --ignore или поля select / ignore и enable_groups в TOML можно точно настроить набор правил под свой стандарт.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Автор: Александр Гончаров (websanya). Лицензия MIT.</span>
+      <div class="footer-links">
+          <a href="https://websanya.github.io/">Хаб проектов</a>
+          <a href="https://github.com/websanya/grafana-dashboard-linter">GitHub</a>
+          <a href="https://websanya.github.io/grafana-dashboard-linter/ru/index.md">Markdown</a>
+          <a href="https://websanya.github.io/grafana-dashboard-linter/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../app.js" defer></script>
+</body>
+</html>

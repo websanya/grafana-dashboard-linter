@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://websanya.github.io/grafana-dashboard-linter/sitemap.xml

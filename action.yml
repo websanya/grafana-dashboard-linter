@@ -1,0 +1,67 @@
+name: "Grafana Dashboard Linter"
+description: "Lint Grafana dashboard JSON files for broken links, grid overlaps, datasource issues, Light/Dark contrast, and mobile layout rules."
+author: "Alexander Goncharov"
+
+branding:
+  icon: "check-square"
+  color: "green"
+
+inputs:
+  paths:
+    description: "Whitespace-separated list of dashboard JSON files or directories to lint"
+    required: true
+    default: "dashboards"
+  config:
+    description: "Optional path to a .grafana-lint.toml configuration file"
+    required: false
+    default: ""
+  format:
+    description: "Output format: text, json, or sarif"
+    required: false
+    default: "text"
+  output:
+    description: "Optional file path to write the report (useful with format: sarif)"
+    required: false
+    default: ""
+  enable-mobile:
+    description: "Enable the 390px mobile responsive rule group (true/false)"
+    required: false
+    default: "false"
+  fail-on:
+    description: "Minimum severity that fails the step: error or warning"
+    required: false
+    default: "error"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python 3.12
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.12"
+
+    - name: Run grafana-dashboard-linter
+      shell: bash
+      env:
+        GDL_PATHS: ${{ inputs.paths }}
+        GDL_CONFIG: ${{ inputs.config }}
+        GDL_FORMAT: ${{ inputs.format }}
+        GDL_OUTPUT: ${{ inputs.output }}
+        GDL_ENABLE_MOBILE: ${{ inputs.enable-mobile }}
+        GDL_FAIL_ON: ${{ inputs.fail-on }}
+        PYTHONPATH: ${{ github.action_path }}/src
+      run: |
+        set -euo pipefail
+        args=(--format "${GDL_FORMAT}" --fail-on "${GDL_FAIL_ON}")
+        if [ -n "${GDL_CONFIG}" ]; then
+          args+=(--config "${GDL_CONFIG}")
+        fi
+        if [ -n "${GDL_OUTPUT}" ]; then
+          args+=(--output "${GDL_OUTPUT}")
+        fi
+        if [ "${GDL_ENABLE_MOBILE}" = "true" ]; then
+          args+=(--enable-group mobile)
+        fi
+        # Split whitespace-separated paths safely into an array without glob surprises
+        read -r -a target_paths <<< "${GDL_PATHS}"
+        python3 -P -m grafana_dashboard_linter.cli "${args[@]}" -- "${target_paths[@]}"
