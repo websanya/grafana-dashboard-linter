@@ -2,6 +2,11 @@
 
 [English version](README.md) | [Страница проекта](https://websanya.github.io/grafana-dashboard-linter/ru/)
 
+[![CI](https://github.com/websanya/grafana-dashboard-linter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/websanya/grafana-dashboard-linter/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/websanya/grafana-dashboard-linter)](https://github.com/websanya/grafana-dashboard-linter/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Python: 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)](pyproject.toml)
+
 Статический линтер JSON-дашбордов Grafana на Python 3.12+ без сторонних зависимостей, с готовым GitHub Action и хуком для pre-commit.
 
 При правках provisioned-дашбордов легко пропустить тихие поломки: переименованный UID ломает ссылки `/d/<uid>`, старый строковый датасорс перестает работать после обновления, две панели накладываются на 24-колоночной сетке, а жестко зашитый hex-цвет в `text`-панели превращается в нечитаемый блок в светлой теме. `grafana-dashboard-linter` ловит эти ошибки до мержа и выводит отчет в `text`, `json` или SARIF 2.1.0 для GitHub Code Scanning.
@@ -76,6 +81,10 @@ repos:
       - id: grafana-dashboard-linter
         files: ^dashboards/.*\.json$
 ```
+
+---
+
+[Поддержать разработку Grafana Dashboard Linter на Boosty](https://boosty.to/websanya)
 
 ## Лицензия
 
