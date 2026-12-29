@@ -2,6 +2,11 @@
 
 [Русская версия](README.ru.md) | [Project page](https://websanya.github.io/grafana-dashboard-linter/)
 
+[![CI](https://github.com/websanya/grafana-dashboard-linter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/websanya/grafana-dashboard-linter/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/websanya/grafana-dashboard-linter)](https://github.com/websanya/grafana-dashboard-linter/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Python: 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)](pyproject.toml)
+
 A zero-dependency Python 3.12+ static linter, GitHub Action, and pre-commit hook for Grafana dashboard JSON files.
 
 Provisioned Grafana dashboards tend to rot quietly: a renamed UID breaks `/d/<uid>` navigation links, a legacy string datasource survives an upgrade, two panels overlap on the 24-column grid, or a dark-only hex color inside a `text` panel turns unreadable in Light theme. `grafana-dashboard-linter` catches these before merge and emits plain text, JSON, or SARIF 2.1.0 for GitHub Code Scanning.
@@ -91,6 +96,10 @@ repos:
       - id: grafana-dashboard-linter
         files: ^dashboards/.*\.json$
 ```
+
+---
+
+[Support Grafana Dashboard Linter on Boosty](https://boosty.to/websanya)
 
 ## License
 
